@@ -1,3 +1,25 @@
+/*
+ * smart-doc
+ *
+ * Copyright (C) 2018-2026 smart-doc
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
 package io.github.smartdoc.plugin.util;
 
 import io.github.smartdoc.model.SourceCodePath;
@@ -9,6 +31,7 @@ import java.io.File;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -38,7 +61,7 @@ class MojoUtilsMergeTest {
                 SourceCodePath.builder().setPath("target/generated-sources/annotations").setDesc("generated"));
 
         List<SourceCodePath> merged = MojoUtils.mergeSourceCodePaths(basedir, "src/main/java", userPaths,
-                Arrays.asList(moduleGenerated));
+                Collections.singletonList(moduleGenerated));
 
         // src/main/java appears once: the user path is de-duplicated against codePath
         assertEquals(1, count(merged, new File(basedir, "src/main/java")));
@@ -60,7 +83,7 @@ class MojoUtilsMergeTest {
                 "module-a/target/generated-sources/annotations").getAbsolutePath();
 
         List<SourceCodePath> merged = MojoUtils.mergeSourceCodePaths(basedir, "src/main/java", null,
-                Arrays.asList(moduleGenerated));
+                Collections.singletonList(moduleGenerated));
 
         assertEquals(2, merged.size());
         assertEquals(new File(moduleGenerated).getAbsolutePath(),
@@ -80,7 +103,7 @@ class MojoUtilsMergeTest {
         File basedir = new File(tempDir.toFile(), "project");
 
         List<SourceCodePath> merged = MojoUtils.mergeSourceCodePaths(basedir, "src/main/java",
-                Arrays.asList(SourceCodePath.builder().setPath("target/generated-sources/annotations")), null);
+                Collections.singletonList(SourceCodePath.builder().setPath("target/generated-sources/annotations")), null);
 
         assertEquals(1, count(merged, new File(basedir, "target/generated-sources/annotations")));
     }
@@ -136,7 +159,7 @@ class MojoUtilsMergeTest {
         File basedir = new File(tempDir.toFile(), "project");
 
         List<SourceCodePath> merged = MojoUtils.mergeSourceCodePaths(basedir, "target/classes",
-                Arrays.asList(SourceCodePath.builder().setPath("src/main/java").setDesc("hand-written")), null);
+                Collections.singletonList(SourceCodePath.builder().setPath("src/main/java").setDesc("hand-written")), null);
 
         assertEquals("hand-written", merged.get(0).getDesc());
     }
