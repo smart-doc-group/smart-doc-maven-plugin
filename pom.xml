@@ -41,6 +41,7 @@
         <central-publishing-maven-plugin.version>0.9.0</central-publishing-maven-plugin.version>
         <junit.version>5.11.3</junit.version>
         <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
+        <snakeyaml.version>2.2</snakeyaml.version>
     </properties>
     <dependencies>
         <dependency>
@@ -77,6 +78,11 @@
             <groupId>com.github.shalousun</groupId>
             <artifactId>smart-doc</artifactId>
             <version>${smart-doc.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>${snakeyaml.version}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
